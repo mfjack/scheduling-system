@@ -1,5 +1,7 @@
 package com.example.scheduling_system.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -32,10 +34,10 @@ public class Scheduling {
     private String description;
 
     @Column(name = "start_date", nullable = false)
-    private String startDate;
+    private LocalDateTime startDate;
 
     @Column(name = "end_date", nullable = false)
-    private String endDate;
+    private LocalDateTime endDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -45,8 +47,8 @@ public class Scheduling {
     private String user;
 
     @Column(name = "created_at", nullable = false)
-    private String createdAt;
+    private LocalDateTime createdAt;
 
     @Column(name = "update_at", nullable = false)
-    private String updateAt;
+    private LocalDateTime updateAt;
 }
