@@ -2,28 +2,28 @@ CREATE TABLE tb_scheduling(
     id SERIAL PRIMARY KEY,
     title VARCHAR(120) NOT NULL,
     description TEXT,
-    startDate TIMESTAMP NOT NULL,
-    endDate TIMESTAMP NOT NULL,
+    start_date TIMESTAMP NOT NULL,
+    end_date TIMESTAMP NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'AGENDADO'
     user VARCHAR(80) NOT NULL,
-    createdAt TIMESTAMP NOT NULL DEFAULT NOW(),
-    updateAt TIMESTAMP NOT NULL DEFAULT NOW()
-    CONSTRAINT ckStatus CHECK (status IN ('AGENDADO', 'CANCELADO', CONCLUIDO))
-    CONSTRAINT ckInterval CHECK (startDate < endDate)
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    update_at TIMESTAMP NOT NULL DEFAULT NOW()
+    CONSTRAINT ck_status CHECK (status IN ('AGENDADO', 'CANCELADO', 'CONCLUIDO'))
+    CONSTRAINT ck_interval CHECK (start_date < end_date)
 );
 
 CREATE INDEX idx_ag_user_start-end
-    ON tb_scheduling (user, startDate, endDate); 
+    ON tb_scheduling (user, start_date, end_date); 
 
-CREATE OR REPLACE FUNCTION setUpdateAt()
+CREATE OR REPLACE FUNCTION set_update_at()
 RETURN TRIGGER AS $$
 BEGIN
-    NEW.updateAt := NOW();
+    NEW.update_at := NOW();
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_setUpdateAt
+CREATE TRIGGER trg_set_update_at
 BEFORE UPDATE ON tb_scheduling
 FOR EACH ROW
-EXECUTE FUNCTION setUpdateAt()
+EXECUTE FUNCTION set_update_at()
