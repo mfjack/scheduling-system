@@ -16,7 +16,7 @@ CREATE INDEX idx_ag_user_start-end
     ON tb_scheduling (user, start_date, end_date); 
 
 CREATE OR REPLACE FUNCTION set_update_at()
-RETURN TRIGGER AS $$
+RETURNS TRIGGER AS $$
 BEGIN
     NEW.update_at := NOW();
     RETURN NEW;
