@@ -1,5 +1,7 @@
 package com.example.scheduling_system.controller;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,9 +32,19 @@ public class SchedulingController {
         return schedulingService.create(request);
     }
 
+    @GetMapping
+    public List<SchedulingResponse> listSchedulings() {
+        return schedulingService.listSchedulings();
+    }
+
     @PutMapping("/{id}")
     public SchedulingResponse update(@PathVariable Long id, @Valid @RequestBody SchedulingUpdateRequest request) {
         return schedulingService.update(id, request);
+    }
+
+    @GetMapping("/{id}")
+    public SchedulingResponse searchById(@PathVariable Long id) {
+        return schedulingService.searchById(id);
     }
 
     @PutMapping("/{id}/cancel")
@@ -43,10 +55,5 @@ public class SchedulingController {
     @PutMapping("/{id}/complete")
     public SchedulingResponse complete(@PathVariable Long id) {
         return schedulingService.complete(id);
-    }
-
-    @GetMapping("/{id}")
-    public SchedulingResponse searchById(@PathVariable Long id) {
-        return schedulingService.searchById(id);
     }
 }

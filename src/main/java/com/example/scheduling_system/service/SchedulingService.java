@@ -1,6 +1,7 @@
 package com.example.scheduling_system.service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -70,6 +71,13 @@ public class SchedulingService {
         Scheduling schedulingEntity = schedulingRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Agendamento não encontrado."));
         return SchedulingMapper.toResponse(schedulingEntity);
+    }
+
+    @Transactional
+    public List<SchedulingResponse> listSchedulings() {
+        return schedulingRepository.findAll().stream()
+                .map(SchedulingMapper::toResponse)
+                .toList();
     }
 
     private void validateRange(LocalDateTime start, LocalDateTime end) {
