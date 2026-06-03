@@ -22,7 +22,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "tb_scheduling")
+@Table(name = "TB_SCHEDULING")
 
 public class Scheduling {
     @Id
@@ -45,7 +45,7 @@ public class Scheduling {
     @Column(nullable = false, length = 20)
     private StatusScheduling status;
 
-    @Column(nullable = false, length = 80)
+    @Column(name = "\"user\"", nullable = false, length = 80)
     private String user;
 
     @Column(name = "created_at", nullable = false)
